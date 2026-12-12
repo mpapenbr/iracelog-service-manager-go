@@ -130,8 +130,8 @@ func SetupTelemetry(opts ...TelemetryOption) (*Telemetry, error) {
 	if cfg.runtimeStats {
 		if err := otlpruntime.Start(
 			otlpruntime.WithMeterProvider(ret.metrics),
-			otlpruntime.WithMinimumReadMemStatsInterval(
-				otlpruntime.DefaultMinimumReadMemStatsInterval,
+			otlpruntime.WithMinimumRefreshInterval(
+				otlpruntime.DefaultMinimumRefreshInterval,
 			),
 		); err != nil {
 			return nil, fmt.Errorf("could not start runtime stats: %w", err)
