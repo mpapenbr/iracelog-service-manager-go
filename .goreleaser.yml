@@ -75,9 +75,9 @@ signs:
     signature: "${artifact}.sigstore.json"
     args:
       - sign-blob
+      - "--yes" # needed on cosign 2.0.0+
       - "--bundle=${signature}"
       - "${artifact}"
-      - "--yes" # needed on cosign 2.0.0+
     artifacts: checksum
     output: true
 
@@ -88,7 +88,7 @@ docker_signs:
     output: true
     args:
       - "sign"
-      - "${artifact}"
+      - "${artifact}@${digest}"
       - "--yes"
 
 changelog:
